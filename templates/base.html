@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}KrishiConnect{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head><body>
+<header class="topbar"><a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">✳</span><span>Krishi<span>Connect</span><small>KARNATAKA AGRI NETWORK</small></span></a>
+<nav><a href="{{ url_for('home') }}">Home</a><a href="{{ url_for('prices') }}">Market prices</a>
+{% if current_user %}<a href="{{ url_for('dashboard') }}">Dashboard</a><a href="{{ url_for('profile') }}">Profile</a><a class="nav-cta" href="{{ url_for('logout') }}">Sign out</a>
+{% else %}<button class="nav-cta" data-open-auth>Sign in</button>{% endif %}</nav></header>
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+<footer class="footer"><div class="footer-brand">✳ KrishiConnect</div><p>Transparent crop prices. Direct agricultural connections. Farmer-first decisions.</p><small>Prototype for Karnataka · Sample prices and listings are illustrative, not live quotations.</small></footer>
+<div class="modal-backdrop" id="authModal" aria-hidden="true"><div class="modal auth-modal">
+<button class="modal-close" data-close-auth aria-label="Close">×</button><div class="brand modal-brand"><span class="brand-mark">✳</span><span>Krishi<span>Connect</span><small>KARNATAKA AGRI NETWORK</small></span></div>
+<div class="eyebrow">WELCOME TO THE NETWORK</div><h2>Create your account</h2><p class="muted">Continue with a demo Google-style sign-in. This prototype does not connect to Google or verify an account.</p>
+<form method="post" action="{{ url_for('demo_signin') }}" class="form-grid">
+<label class="full">Full name<input name="name" placeholder="Your full name" required></label>
+<label class="full">Gmail address<input name="email" type="email" placeholder="you@gmail.com" required></label>
+<label>Mobile number<input name="phone" placeholder="+91"></label>
+<label>District<select name="district" required><option value="">Choose district</option>{% for d in ["Bengaluru Urban","Bengaluru Rural","Kolar","Mandya","Mysuru","Tumakuru","Hassan","Belagavi","Dharwad","Shivamogga","Other Karnataka district"] %}<option>{{ d }}</option>{% endfor %}</select></label>
+<label class="full">Farm / business address<input name="address" placeholder="Village, town, district" required></label>
+<button class="google-button full" type="submit"><b class="google-g">G</b> Continue with Google <span class="demo-chip">DEMO</span></button>
+</form><div class="modal-note">Your demo profile is stored in the local SQLite database on this computer. Do not enter sensitive personal information.</div>
+</div></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>
